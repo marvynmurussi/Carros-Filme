@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabalho dos filmes Carros</title>
+<style>
+    #navbar-iframe { display: none !important; }
+    html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%;
+        background-color: #000000;
+        font-family: Arial, sans-serif;
+    }
+    body { color: #333; }
+    .botao-voltar {
+        background-color: black; color: white;
+        padding: 5px 10px; border-radius: 5px; border: none; cursor: pointer;
+        position: absolute; left: 20px; top: 20px; font-size: 14px;
+    }
+    .botao-voltar:hover { background-color: #333; }
+    .container {
+        width: 90%; max-width: 1000px; margin: 20px auto; padding: 20px;
+        background-color: white; border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    .intro { text-align: center; font-size: 1.2em; margin-bottom: 30px; }
+    .tab { overflow: hidden; border-bottom: 2px solid #ccc; margin-bottom: 20px; }
+    .tab button {
+        background-color: #f4f4f4; float: left; border: none; outline: none;
+        cursor: pointer; padding: 14px 16px; transition: 0.3s; font-size: 16px;
+    }
+    .tab button:hover { background-color: #ddd; }
+    .tab button.active { background-color: #e63946; color: white; }
+    .tabcontent { display: none; animation: fadeEffect 0.5s; }
+    @keyframes fadeEffect { from {opacity: 0;} to {opacity: 1;} }
+    iframe { width: 100%; height: 400px; border-radius: 8px; border: none; }
+    h2 { color: #e63946; margin-top: 20px; }
+    .personagens {
+        display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px; justify-content: space-around;
+    }
+    .personagem { text-align: center; }
+    .personagem img {
+        width: 120px; height: 120px; border-radius: 50%;
+        border: 3px solid #e63946; object-fit: cover;
+    }
+    .personagem p { margin-top: 5px; font-weight: bold; }
+    .botao {
+        display: inline-block; padding: 10px 15px;
+        background-color: #e63946; color: white;
+        border-radius: 5px; text-decoration: none;
+        margin-top: 10px; cursor: pointer; border: none;
+    }
+    .botao:hover { background-color: #d62828; }
+</style>
+</head>
+<body>
+
+<header>
+    <button class="botao-voltar" onclick="history.back();">Voltar</button>
+</header>
+
+<div class="container">
+
+    <div class="tab">
+        <button type="button" class="tablinks">Início</button>
+        <button type="button" class="tablinks">Carros 1</button>
+        <button type="button" class="tablinks">Carros 2</button>
+        <button type="button" class="tablinks">Carros 3</button>
+    </div>
+
+    <!-- Início -->
+    <div class="tabcontent">
+        <h2>Bem-vindo ao site da saga Carros!</h2>
+        <p style="text-align:center;">Escolha um filme para começar:</p>
+        <div style="text-align:center;">
+            <button class="botao" onclick="showTab(1)">Ir para Carros 1</button>
+            <button class="botao" onclick="showTab(2)">Ir para Carros 2</button>
+            <button class="botao" onclick="showTab(3)">Ir para Carros 3</button>
+        </div>
+    </div>
+
+    <!-- Carros 1 -->
+    <div class="tabcontent">
+        <h2>Carros (2006)</h2>
+        <iframe src="https://www.youtube.com/embed/SbXIj2T-_uk"></iframe>
+        <p><strong>Sinopse:</strong> Relâmpago McQueen...</p>
+        <p><strong>Clímax:</strong> Na corrida final...</p>
+        <a href="https://www.disneyplus.com/pt-br/movies/cars/9c1b0ec2-2e4e-4717-89fb-bdf3a45523df" target="_blank" class="botao">Assistir filme completo</a>
+        <div class="personagens">
+            <div class="personagem"><img src="https://s3.amazonaws.com/blog.dentrodahistoria.com.br/wp-content/uploads/2022/09/14102229/relampago-mcqueen.png"><p>McQueen</p></div>
+            <!-- outros personagens -->
+        </div>
+    </div>
+
+    <!-- Carros 2 -->
+    <div class="tabcontent">
+        <h2>Carros 2 (2011)</h2>
+        <iframe src="https://www.youtube.com/embed/oFTfAdauCOo"></iframe>
+        <p><strong>Sinopse:</strong> McQueen viaja...</p>
+        <p><strong>Clímax:</strong> Mate consegue...</p>
+    </div>
+
+    <!-- Carros 3 -->
+    <div class="tabcontent">
+        <h2>Carros 3 (2017)</h2>
+        <iframe src="https://www.youtube.com/embed/2LeOH9AGJQM"></iframe>
+        <p><strong>Sinopse:</strong> McQueen enfrenta...</p>
+        <p><strong>Clímax:</strong> Na última corrida...</p>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tablinks = document.querySelectorAll('.tablinks');
+    const tabcontents = document.querySelectorAll('.tabcontent');
+
+    window.showTab = function(index) {
+        tabcontents.forEach((c, i) => c.style.display = (i === index ? 'block' : 'none'));
+        tablinks.forEach((b, i) => b.classList.toggle('active', i === index));
+    }
+
+    tablinks.forEach((btn, i) => {
+        btn.addEventListener('click', function() {
+            showTab(i);
+        });
+    });
+
+    showTab(0); // Abre o Início primeiro
+});
+</script>
+
+</body>
+</html>
